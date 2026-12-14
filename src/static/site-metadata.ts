@@ -10,6 +10,11 @@ interface ISiteMetadataResult {
   }[];
 }
 
+const getBasePath = () => {
+  const baseUrl = import.meta.env.BASE_URL;
+  return baseUrl === '/' ? '' : baseUrl;
+};
+
 const data: ISiteMetadataResult = {
   siteTitle: 'Alpha\'s Workouts Map',
   siteUrl: 'https://running.cqcy.host',
@@ -17,6 +22,10 @@ const data: ISiteMetadataResult = {
   description: 'Personal site and blog',
   keywords: 'workouts, running, ski, cycling, riding, roadtrip, hiking, swimming',
   navLinks: [
+    {
+      name: 'Summary',
+      url: `${getBasePath()}/summary`,
+    },
     {
       name: 'GitHub',
       url: 'https://github.com/alpha-86',

@@ -1,6 +1,5 @@
 import os
 from collections import namedtuple
-import yaml
 
 # getting content root directory
 current = os.path.dirname(os.path.realpath(__file__))
@@ -10,6 +9,7 @@ OUTPUT_DIR = os.path.join(parent, "activities")
 GPX_FOLDER = os.path.join(parent, "GPX_OUT")
 TCX_FOLDER = os.path.join(parent, "TCX_OUT")
 FIT_FOLDER = os.path.join(parent, "FIT_OUT")
+PNG_FOLDER = os.path.join(parent, "PNG_OUT")
 ENDOMONDO_FILE_DIR = os.path.join(parent, "Workouts")
 FOLDER_DICT = {
     "gpx": GPX_FOLDER,
@@ -31,25 +31,6 @@ UTC_TIMEZONE = "UTC"
 start_point = namedtuple("start_point", "lat lon")
 run_map = namedtuple("polyline", "summary_polyline")
 
-try:
-    with open("config.yaml") as f:
-        _config = yaml.safe_load(f)
-except:
-    _config = {}
-
-
-def config(*keys):
-    def safeget(dct, *keys):
-        for key in keys:
-            try:
-                dct = dct[key]
-            except KeyError:
-                return None
-        return dct
-
-    return safeget(_config, *keys)
-
-
 # add more type here
 TYPE_DICT = {
     "running": "Run",
@@ -61,14 +42,21 @@ TYPE_DICT = {
     "CYCLING": "Ride",
     "Ride": "Ride",
     "EBikeRide": "Ride",
+    "E-Bike": "Ride",
     "road_biking": "Ride",
+    "Road Bike": "Ride",
+    "Mountain Bike": "Ride",
     "VirtualRide": "VirtualRide",
     "indoor_cycling": "Indoor Ride",
+    "Indoor Bike ": "Indoor Ride",
     "walking": "Hike",
     "hiking": "Hike",
     "Walk": "Hike",
     "Hike": "Hike",
     "Swim": "Swim",
+    "swimming": "Swim",
+    "Pool Swim": "Swim",
+    "Open Water": "Swim",
     "rowing": "Rowing",
     "RoadTrip": "RoadTrip",
     "flight": "Flight",
@@ -77,6 +65,41 @@ TYPE_DICT = {
     "resort_skiing_snowboarding_ws": "Ski",  # garmin
     "AlpineSki": "Ski",  # strava
     "Ski": "Ski",
+    "BackcountrySki": "BackcountrySki",
+    # google health v4 API exerciseType enum values (lowercase snake_case keys)
+    "trail_run": "Run",
+    "biking": "Ride",
+    "outdoor_bike": "Ride",
+    "electric_bike": "Ride",
+    "mountain_biking": "Ride",
+    "skiing": "Ski",
+    "snowboarding": "Snowboard",
+    "swimming_open_water": "Swim",
+    "swimming_pool": "Swim",
+    # google health v4 uppercase enum values (as returned by the API and injected
+    # into TCX Extensions by google_health_sync.py)
+    "RUNNING": "Run",
+    "TRAIL_RUNNING": "Run",
+    "TREADMILL": "Run",
+    "HIKING": "Hike",
+    "WALKING": "Hike",
+    "BIKING": "Ride",
+    "MOUNTAIN_BIKING": "Ride",
+    "ROAD_BIKING": "Ride",
+    "INDOOR_CYCLING": "Indoor Ride",
+    "SWIMMING_POOL": "Swim",
+    "SWIMMING_OPEN_WATER": "Swim",
+    "ROWING": "Rowing",
+    "KAYAKING": "Kayaking",
+    "SKIING": "Ski",
+    "SNOWBOARDING": "Snowboard",
+    "STRENGTH_TRAINING": "Workout",
+    "YOGA": "Workout",
+    "PILATES": "Workout",
+    "ELLIPTICAL": "Workout",
+    "STAIR_CLIMBING": "Workout",
+    "JUMP_ROPE": "Workout",
+    "OTHER": "Workout",
 }
 
 MAPPING_TYPE = [
@@ -91,6 +114,7 @@ MAPPING_TYPE = [
     "Kayaking",
     "Snowboard",
     "Ski",
+    "BackcountrySki",
 ]
 
 STRAVA_GARMIN_TYPE_DICT = {
